@@ -1,0 +1,5 @@
+/* Import Tabler CSS */
+@import "tabler-ui/dist/css/tabler.min.css";
+
+/* Ton CSS personnalisé (après Tabler) */
+@import "custom.css";
