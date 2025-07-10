@@ -5,10 +5,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Mot de passe oublié - {{ config('app.name', 'Laravel') }}</title>
+    <title>{{ config('app.name', 'Laravel') }}</title>
     <!-- CSS files -->
-    <link href="{{ asset('dist/css/tabler.min.css') }}" rel="stylesheet" />
-    <link href="{{ asset('dist/css/demo.min.css') }}" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.3.2/dist/css/tabler.min.css" />
     <style>
         @import url('https://rsms.me/inter/inter.css');
 
@@ -19,95 +18,108 @@
         body {
             font-feature-settings: "cv03", "cv04", "cv11";
         }
+
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
     </style>
 </head>
 
 <body class="d-flex flex-column">
     <script src="{{ asset('dist/js/demo-theme.min.js') }}"></script>
+
     <div class="page page-center">
         <div class="container container-tight py-4">
             <div class="text-center mb-4">
                 <a href="{{ url('/') }}" class="navbar-brand navbar-brand-autodark">
-                    <h1>{{ config('app.name', 'Laravel') }}</h1>
+                    <img src="{{ asset('static/logo.svg') }}" height="36" alt="">
                 </a>
             </div>
-            <form class="card card-md" action="{{ route('password.email') }}" method="POST" autocomplete="off"
-                novalidate>
-                @csrf
+
+            <div class="card card-md">
                 <div class="card-body">
-                    <h2 class="card-title text-center mb-4">Mot de passe oublié ?</h2>
-                    <p class="text-muted mb-4">Entrez votre adresse email et nous vous enverrons un lien pour
-                        réinitialiser votre mot de passe.</p>
+                    <h2 class="h2 text-center mb-4">Mot de passe oublié</h2>
 
                     @if (session('status'))
                         <div class="alert alert-success" role="alert">
-                            <div class="d-flex">
-                                <div>
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
-                                        height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
-                                        fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                        <path d="M5 12l5 5l10 -10" />
-                                    </svg>
-                                </div>
-                                <div>{{ session('status') }}</div>
-                            </div>
+                            {{ session('status') }}
                         </div>
                     @endif
 
-                    @if ($errors->any())
-                        <div class="alert alert-danger" role="alert">
-                            <div class="d-flex">
-                                <div>
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
-                                        height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
-                                        fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                        <circle cx="12" cy="12" r="9" />
-                                        <line x1="12" y1="8" x2="12" y2="12" />
-                                        <line x1="12" y1="16" x2="12.01" y2="16" />
-                                    </svg>
-                                </div>
-                                <div>
-                                    @foreach ($errors->all() as $error)
-                                        {{ $error }}<br>
-                                    @endforeach
-                                </div>
-                            </div>
-                        </div>
-                    @endif
+                    <p class="text-muted mb-4">
+                        Entrez votre adresse e-mail et nous vous enverrons un nouveau mot de passe.
+                    </p>
 
-                    <div class="mb-3">
-                        <label class="form-label">Adresse email</label>
-                        <input type="email" class="form-control @error('email') is-invalid @enderror" name="email"
-                            value="{{ old('email') }}" placeholder="votre@email.com" required>
-                        @error('email')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-                    <div class="form-footer">
-                        <button type="submit" class="btn btn-primary w-100">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
-                                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <path
-                                    d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" />
-                                <path d="M3 7l9 6l9 -6" />
-                            </svg>
-                            Envoyer le lien de réinitialisation
-                        </button>
-                    </div>
+                    <form method="POST" action="{{ route('password.email') }}">
+                        @csrf
+
+                        <div class="mb-3">
+                            <label class="form-label">Adresse e-mail</label>
+                            <input type="email" name="email"
+                                class="form-control @error('email') is-invalid @enderror" placeholder="votre@email.com"
+                                value="{{ old('email') }}" required autofocus>
+                            @error('email')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="form-footer">
+                            <button type="submit" class="btn btn-primary w-100">
+                                Envoyer la demande
+                            </button>
+                        </div>
+                    </form>
                 </div>
-            </form>
+            </div>
+
             <div class="text-center text-muted mt-3">
-                Vous vous souvenez de votre mot de passe ? <a href="{{ route('login') }}">Retour à la connexion</a>
+                <a href="{{ route('login') }}">Retour à la connexion</a>
             </div>
         </div>
     </div>
+
+    <!-- Footer -->
+    <footer class="footer footer-transparent d-print-none mt-auto">
+        <div class="container-xl">
+            <div class="row text-center align-items-center flex-row-reverse">
+                <div class="col-lg-auto ms-lg-auto">
+                    <ul class="list-inline list-inline-dots mb-0">
+                        <li class="list-inline-item">
+                            <a href="#" class="link-secondary">Documentation</a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="#" class="link-secondary">Licence</a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="{{ route('password.request') }}" class="link-secondary">Mot de passe oublié</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+                    <ul class="list-inline list-inline-dots mb-0">
+                        <li class="list-inline-item">
+                            Copyright &copy; {{ date('Y') }}
+                            <a href="{{ url('/') }}" class="link-secondary">{{ config('app.name') }}</a>.
+                            Tous droits réservés.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
     <!-- Libs JS -->
-    <script src="{{ asset('dist/js/tabler.min.js') }}" defer></script>
-    <script src="{{ asset('dist/js/demo.min.js') }}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.3.2/dist/js/tabler.min.js"></script>
 </body>
 
 </html>

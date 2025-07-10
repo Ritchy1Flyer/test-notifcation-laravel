@@ -7,6 +7,8 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\PharmacyRequestController as AdminPharmacyRequestController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\PasswordResetRequestController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
@@ -41,43 +43,23 @@ Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show')
 Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
 Route::patch('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 
-// Demandes de pharmacie
-Route::resource('pharmacy-requests', PharmacyRequestController::class);
+// Demandes de pharmacie Users
+Route::resource('pharmacy-requests-users', PharmacyRequestController::class);
+Route::get('pharmacy-requests/{pharmacyRequest}/download-approved', [PharmacyRequestController::class, 'downloadApprovedMedications'])->name('pharmacy-requests-users.download-approved'); //});
 
-Route::get('/mes-demandes', [PharmacyRequestController::class, 'index'])
-    ->name('mes-demandes');
-Route::get('/mes-demandes/{pharmacyRequest}', [PharmacyRequestController::class, 'show'])
-    ->name('mes-demandes.show');
-
+// Route::get('/mes-demandes/{pharmacyRequest}', [PharmacyRequestController::class, 'show'])
+//     ->name('mes-demandes.show');
 
 
 
-
-// Routes admin
-Route::name('admin.')->group(function () {
-    // Dashboard admin
-    // Dashboard admin
-    Route::get('/admin', [AdminDashboardController::class, 'index'])->name('dashboard');
-
-    // Gestion des utilisateurs
-    Route::resource('users', AdminUserController::class);
-    Route::patch('users/{user}/verify', [AdminUserController::class, 'verify'])->name('users.verify');
-
-    // Gestion des demandes de pharmacie
-    Route::resource('pharmacy-requests', AdminPharmacyRequestController::class)
-        ->only(['index', 'show']);
-
-    // Route spécifique pour la mise à jour du statut
-    Route::patch(
-        'pharmacy-requests/{pharmacyRequest}/status',
-        [AdminPharmacyRequestController::class, 'updateStatus']
-    )
-        ->name('pharmacy-requests.update-status');
-
-    // Rapports
-    Route::get('/reports', [AdminDashboardController::class, 'reports'])->name('reports');
-});
-
+//Routes utilisateur (authentifiées)
+//Route::middleware(['auth'])->group(function () {
+// //Route::resource('pharmacy-requests', PharmacyRequestController::class);
+// Route::get(
+//     'pharmacy-requests/{pharmacyRequest}/download-prescription',
+//     [PharmacyRequestController::class, 'downloadPrescription']
+// )->name('pharmacy-requests.download-prescription');
+// //});
 
 
 
@@ -129,3 +111,13 @@ Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
 //});
 // Routes d'authentification (Laravel Breeze/Jetstream)
 // require __DIR__ . '/auth.php';
+
+
+
+// Mot de passe oublié - Utiliser notre contrôleur personnalisé
+Route::get('forgot-password', [ForgotPasswordController::class, 'showLinkRequestForm'])
+    ->name('password.request');
+Route::post('forgot-password', [ForgotPasswordController::class, 'sendResetLinkEmail'])
+    ->name('password.email');
+
+require __DIR__ . '/admin.php';

@@ -13,7 +13,7 @@
                     </div>
                     <div class="col-auto ms-auto d-print-none">
                         <div class="btn-list">
-                            <a href="{{ route('pharmacy-requests.create') }}" class="btn btn-primary">
+                            <a href="{{ route('pharmacy-requests-users.create') }}" class="btn btn-primary">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
                                     viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
                                     stroke-linecap="round" stroke-linejoin="round">
@@ -130,7 +130,8 @@
                             <div class="card-header">
                                 <h3 class="card-title">Demandes récentes</h3>
                                 <div class="card-actions">
-                                    <a href="{{ route('mes-demandes') }}" class="btn btn-outline-primary btn-sm">
+                                    <a href="{{ route('pharmacy-requests-users.index') }}"
+                                        class="btn btn-outline-primary btn-sm">
                                         Voir toutes
                                     </a>
                                 </div>
@@ -168,7 +169,7 @@
                             </div>
                             <div class="card-body">
                                 <div class="list-group list-group-flush">
-                                    <a href="{{ route('pharmacy-requests.create') }}"
+                                    <a href="{{ route('pharmacy-requests-users.create') }}"
                                         class="list-group-item list-group-item-action d-flex align-items-center">
                                         <span class="me-3">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="icon text-primary"
@@ -185,7 +186,7 @@
                                             <div class="text-muted">Créer une demande de bon</div>
                                         </div>
                                     </a>
-                                    <a href="{{ route('mes-demandes') }}"
+                                    <a href="{{ route('pharmacy-requests-users.index') }}"
                                         class="list-group-item list-group-item-action d-flex align-items-center">
                                         <span class="me-3">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="icon text-success"

@@ -123,18 +123,24 @@ class UserController extends Controller
 
     public function destroy(User $user)
     {
-        // Empêcher la suppression de son propre compte
-        if ($user->id === auth()->id()) {
+        try {
+            // Empêcher la suppression de son propre compte
+            if ($user->id === auth()->id()) {
+                return redirect()->route('admin.users.index')
+                    ->with('error', 'Vous ne pouvez pas supprimer votre propre compte.');
+            }
+
+            $user->delete();
+
             return redirect()->route('admin.users.index')
-                ->with('error', 'Vous ne pouvez pas supprimer votre propre compte.');
+                ->with('success', 'Utilisateur supprimé avec succès.');
+        } catch (\Exception $e) {
+            \Log::error('Erreur lors de la suppression de l\'utilisateur: ' . $e->getMessage());
+
+            return redirect()->route('admin.users.index')
+                ->with('error', 'Erreur lors de la suppression de l\'utilisateur.');
         }
-
-        $user->delete();
-
-        return redirect()->route('admin.users.index')
-            ->with('success', 'Utilisateur supprimé avec succès.');
     }
-
     public function verify(User $user)
     {
         $user->update([

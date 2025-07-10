@@ -10,7 +10,8 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.3.2/dist/css/tabler.min.css" />
 
-
+    {{-- Livewire Styles --}}
+    @livewireStyles
 </head>
 
 <body>
@@ -91,10 +92,10 @@
                                     <span class="nav-link-title">Pharmacie</span>
                                 </a>
                                 <div class="dropdown-menu">
-                                    <a class="dropdown-item" href="{{ route('mes-demandes') }}">
+                                    <a class="dropdown-item" href="{{ route('pharmacy-requests-users.index') }}">
                                         Mes demandes
                                     </a>
-                                    <a class="dropdown-item" href="{{ route('pharmacy-requests.create') }}">
+                                    <a class="dropdown-item" href="{{ route('pharmacy-requests-users.create') }}">
                                         Nouvelle demande
                                     </a>
                                 </div>
@@ -111,6 +112,9 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.3.2/dist/js/tabler.min.js"></script>
+
+    {{-- Livewire Scripts --}}
+    @livewireScripts
 
 </body>
 

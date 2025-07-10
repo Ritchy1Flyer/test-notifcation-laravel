@@ -123,7 +123,7 @@
                                 <h3 class="card-title">Changer le mot de passe</h3>
                             </div>
                             <div class="card-body">
-                                <form action="{{ route('profile.password') }}" method="POST">
+                                <form action="{{ route('profile.password') }}" method="POST" data-no-intercept>
                                     @csrf
                                     @method('PATCH')
 

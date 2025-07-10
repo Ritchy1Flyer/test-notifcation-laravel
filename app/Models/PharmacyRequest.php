@@ -4,50 +4,32 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class PharmacyRequest extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'user_id',
         'request_number',
-        'medications',
+        'status',
         'medical_reason',
-        'estimated_amount',
         'doctor_name',
         'prescription_file',
-        'status',
-        'admin_comment',
+        'estimated_amount',
         'validated_by',
-        'validated_at'
+        'validated_at',
     ];
 
     protected $casts = [
+        'estimated_amount' => 'decimal:2',
         'validated_at' => 'datetime',
-        'estimated_amount' => 'decimal:2'
     ];
 
-    // Générer automatiquement un numéro de demande
-    protected static function boot()
-    {
-        parent::boot();
-
-        static::creating(function ($model) {
-            $model->request_number = 'PH-' . date('Y') . '-' . str_pad(
-                static::whereYear('created_at', date('Y'))->count() + 1,
-                4,
-                '0',
-                STR_PAD_LEFT
-            );
-        });
-    }
-
-    // Relations
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function validator()
@@ -55,23 +37,32 @@ class PharmacyRequest extends Model
         return $this->belongsTo(User::class, 'validated_by');
     }
 
-    // Accesseurs
-    public function getStatusBadgeAttribute()
+    public function medications()
     {
-        return match ($this->status) {
-            'pending' => '<span class="badge bg-warning">En attente</span>',
-            'approved' => '<span class="badge bg-success">Approuvé</span>',
-            'rejected' => '<span class="badge bg-danger">Rejeté</span>',
-            default => '<span class="badge bg-secondary">Inconnu</span>',
-        };
+        return $this->hasMany(PharmacyRequestMedication::class, 'pharmacy_request_id');
     }
 
-    public function getStatusColorAttribute()
+    public function getStatusBadgeAttribute()
     {
-        return match ($this->status) {
-            'pending' => 'warning',
-            'approved' => 'success',
-            'rejected' => 'danger',
-        };
+        $badges = [
+            'pending' => 'bg-warning',
+            'approved' => 'bg-success',
+            'rejected' => 'bg-danger',
+            'partial' => 'bg-info',
+        ];
+
+        return $badges[$this->status] ?? 'bg-secondary';
+    }
+
+    public function getStatusLabelAttribute()
+    {
+        $labels = [
+            'pending' => 'En attente',
+            'approved' => 'Approuvée',
+            'rejected' => 'Rejetée',
+            'partial' => 'Partielle',
+        ];
+
+        return $labels[$this->status] ?? 'Inconnu';
     }
 }

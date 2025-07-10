@@ -46,6 +46,25 @@
                     </div>
                 @endif
 
+
+                @if (session('error'))
+                    <div class="alert alert-danger alert-dismissible" role="alert">
+                        <div class="d-flex">
+                            <div>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
+                                    height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M18 6l-12 12" />
+                                    <path d="M6 6l12 12" />
+                                </svg>
+                            </div>
+                            <div>{{ session('error') }}</div>
+                        </div>
+                        <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
+                    </div>
+                @endif
+
                 <!-- Filtres -->
                 <div class="card mb-4">
                     <div class="card-body">
@@ -203,14 +222,26 @@
 
     <script>
         function deleteUser(userId) {
+            console.log('Tentative de suppression de l\'utilisateur:', userId);
+
             const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
             const form = document.getElementById('deleteForm');
-            form.action = `/admin/users/${userId}`;
+
+            // Construire l'URL avec la route Laravel
+            const deleteUrl = "{{ route('admin.users.destroy', ':id') }}".replace(':id', userId);
+            console.log('URL de suppression:', deleteUrl);
+
+            form.action = deleteUrl;
             modal.show();
         }
 
         function verifyUser(userId) {
-            fetch(`/admin/users/${userId}/verify`, {
+            console.log('Vérification de l\'utilisateur:', userId);
+
+            const verifyUrl = "{{ route('admin.users.verify', ':id') }}".replace(':id', userId);
+            console.log('URL de vérification:', verifyUrl);
+
+            fetch(verifyUrl, {
                 method: 'PATCH',
                 headers: {
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
@@ -219,8 +250,16 @@
             }).then(response => {
                 if (response.ok) {
                     location.reload();
+                } else {
+                    console.error('Erreur lors de la vérification');
                 }
+            }).catch(error => {
+                console.error('Erreur:', error);
             });
         }
+
+        // Debug: Afficher les routes générées
+        console.log('Route de suppression template:', "{{ route('admin.users.destroy', ':id') }}");
+        console.log('Route de vérification template:', "{{ route('admin.users.verify', ':id') }}");
     </script>
 @endsection
